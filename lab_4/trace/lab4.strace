@@ -1,0 +1,88 @@
+9     execve("./build/lab4_parent", ["./build/lab4_parent"], 0x7fff74de7048 /* 3 vars */) = 0
+9     mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7694acea4000
+9     openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+9     fstat(3, {st_mode=S_IFREG|0644, st_size=9072, ...}) = 0
+9     mmap(NULL, 9072, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7694acea1000
+9     close(3)                          = 0
+9     openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+9     read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+9     fstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0
+9     mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7694acc8e000
+9     mmap(0x7694accb6000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7694accb6000
+9     mmap(0x7694ace3f000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x7694ace3f000
+9     mmap(0x7694ace8e000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x7694ace8e000
+9     mmap(0x7694ace94000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7694ace94000
+9     close(3)                          = 0
+9     mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7694acc8b000
+9     munmap(0x7694acea1000, 9072)      = 0
+9     fstat(1, {st_mode=S_IFIFO|0600, st_size=0, ...}) = 0
+9     write(1, "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\270\320\274\321\217 \321\204\320\260\320\271\320\273\320\260"..., 34) = 34
+9     fstat(0, {st_mode=S_IFIFO|0600, st_size=0, ...}) = 0
+9     read(0, "input.txt\r\n", 4096)    = 11
+9     openat(AT_FDCWD, "input.txt", O_RDONLY) = 3
+9     fstat(3, {st_mode=S_IFREG|0755, st_size=25, ...}) = 0
+9     mmap(NULL, 25, PROT_READ, MAP_SHARED, 3, 0) = 0x7694acea3000
+9     pipe2([4, 5], 0)                  = 0
+9     clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7694acc8ba10) = 10
+9     write(1, "[\321\200\320\276\320\264\320\270\321\202\320\265\320\273\321\214 pid=9] \320\264\320\276\321\207\320"..., 140 <unfinished ...>
+10    close(4 <unfinished ...>
+9     <... write resumed>)              = 140
+10    <... close resumed>)              = 0
+9     close(3 <unfinished ...>
+10    dup2(3, 0 <unfinished ...>
+9     <... close resumed>)              = 0
+10    <... dup2 resumed>)               = 0
+9     close(5 <unfinished ...>
+10    dup2(5, 1 <unfinished ...>
+9     <... close resumed>)              = 0
+10    <... dup2 resumed>)               = 1
+9     read(4,  <unfinished ...>
+10    close(3)                          = 0
+10    close(5)                          = 0
+10    execve("./build/lab4_child", ["lab4_child"], 0x7ffd516e02c8 /* 3 vars */) = 0
+10    mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x75813cc40000
+10    openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+10    fstat(3, {st_mode=S_IFREG|0644, st_size=9072, ...}) = 0
+10    mmap(NULL, 9072, PROT_READ, MAP_PRIVATE, 3, 0) = 0x75813cc3d000
+10    close(3)                          = 0
+10    openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+10    read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+10    fstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0
+10    mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x75813ca2a000
+10    mmap(0x75813ca52000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x75813ca52000
+10    mmap(0x75813cbdb000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x75813cbdb000
+10    mmap(0x75813cc2a000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x75813cc2a000
+10    mmap(0x75813cc30000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x75813cc30000
+10    close(3)                          = 0
+10    mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x75813ca27000
+10    munmap(0x75813cc3d000, 9072)      = 0
+10    fstat(0, {st_mode=S_IFREG|0755, st_size=25, ...}) = 0
+10    mmap(NULL, 25, PROT_READ, MAP_SHARED, 0, 0) = 0x75813cc3f000
+10    fstat(1, {st_mode=S_IFIFO|0600, st_size=0, ...}) = 0
+10    write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] starte"..., 49) = 49
+9     <... read resumed>"[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] starte"..., 4096) = 49
+9     read(4,  <unfinished ...>
+10    write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 34 <unfinished ...>
+9     <... read resumed>"[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 4096) = 34
+10    <... write resumed>)              = 34
+9     read(4,  <unfinished ...>
+10    write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 34 <unfinished ...>
+9     <... read resumed>"[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 4096) = 34
+10    <... write resumed>)              = 34
+9     read(4,  <unfinished ...>
+10    write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 36 <unfinished ...>
+9     <... read resumed>"[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] sum = "..., 4096) = 36
+10    <... write resumed>)              = 36
+9     read(4,  <unfinished ...>
+10    munmap(0x75813cc3f000, 25)        = 0
+10    write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] finish"..., 35 <unfinished ...>
+9     <... read resumed>"[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] finish"..., 4096) = 35
+10    <... write resumed>)              = 35
+9     read(4, "", 4096)                 = 0
+10    +++ exited with 0 +++
+9     --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=10, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+9     write(1, "[\320\264\320\276\321\207\320\265\321\200\320\275\320\270\320\271 pid=10] starte"..., 188) = 188
+9     close(4)                          = 0
+9     wait4(10, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 10
+9     munmap(0x7694acea3000, 25)        = 0
+9     +++ exited with 0 +++
