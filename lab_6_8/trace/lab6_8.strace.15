@@ -1,0 +1,25 @@
+14:18:04.255918 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+14:18:04.257291 mmap(0x78d6d8000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x78d6d8000000
+14:18:04.258144 eventfd2(0, EFD_CLOEXEC) = 8
+14:18:04.259583 fcntl(8, F_GETFL)       = 0x2 (flags O_RDWR)
+14:18:04.260253 fcntl(8, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+14:18:04.260809 fcntl(8, F_GETFL)       = 0x802 (flags O_RDWR|O_NONBLOCK)
+14:18:04.261331 fcntl(8, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+14:18:04.262085 poll([{fd=8, events=POLLIN}], 1, 0) = 0 (Timeout)
+14:18:04.271988 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.273601 write(8, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.275048 poll([{fd=8, events=POLLIN}], 1, 0) = 1 ([{fd=8, revents=POLLIN}])
+14:18:04.276285 read(8, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.278459 poll([{fd=8, events=POLLIN}], 1, 0) = 0 (Timeout)
+14:18:04.281027 poll([{fd=8, events=POLLIN}], 1, 1000) = 1 ([{fd=8, revents=POLLIN}])
+14:18:04.325986 read(8, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.328455 poll([{fd=8, events=POLLIN}], 1, 0) = 0 (Timeout)
+14:18:04.330347 poll([{fd=8, events=POLLIN}], 1, 950) = 1 ([{fd=8, revents=POLLIN}])
+14:18:04.353651 read(8, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.355389 poll([{fd=8, events=POLLIN}], 1, 0) = 0 (Timeout)
+14:18:04.356731 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.357767 write(4, "\1\0\0\0\0\0\0\0", 8) = 8
+14:18:04.358918 write(1, "Ok:1: 30\n", 9) = 9
+14:18:04.360033 rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+14:18:04.361483 exit(0)                 = ?
+14:18:04.362961 +++ exited with 0 +++

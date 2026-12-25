@@ -1,0 +1,152 @@
+9     14:44:38.506301 execve("./lab6_8_variant38", ["./lab6_8_variant38"], 0x7fff9111e140 /* 3 vars */) = 0
+9     14:44:38.527927 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x72c97f617c90) = 10
+10    14:44:38.529332 execve("/app/build/lab6_8_variant38", ["/app/build/lab6_8_variant38", "--node", "10"], 0x7ffcc7ecc4c8 /* 3 vars */) = 0
+9     14:44:38.531342 rt_sigaction(SIGRT_1, {sa_handler=0x72c97faea300, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_RESTART|SA_SIGINFO, sa_restorer=0x72c97fa96330}, NULL, 8) = 0
+9     14:44:38.532272 rt_sigprocmask(SIG_UNBLOCK, [RTMIN RT_1], NULL, 8) = 0
+9     14:44:38.533195 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+9     14:44:38.534001 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x72c97f614990, parent_tid=0x72c97f614990, exit_signal=0, stack=0x72c97ee14000, stack_size=0x7ffd00, tls=0x72c97f6146c0}, 88) = -1 ENOSYS (Function not implemented)
+9     14:44:38.534702 clone(child_stack=0x72c97f613cf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[11], tls=0x72c97f6146c0, child_tidptr=0x72c97f614990) = 11
+9     14:44:38.535403 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+11    14:44:38.536165 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+11    14:44:38.537073 rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], NULL, 8) = 0
+9     14:44:38.538447 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+9     14:44:38.539125 clone(child_stack=0x72c97ee12cf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[12], tls=0x72c97ee136c0, child_tidptr=0x72c97ee13990) = 12
+9     14:44:38.539844 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+12    14:44:38.540444 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+12    14:44:38.541105 rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], NULL, 8) = 0
+12    14:44:38.543317 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+12    14:44:38.544712 connect(9, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, 22) = -1 ENOENT (No such file or directory)
+10    14:44:38.562058 rt_sigaction(SIGRT_1, {sa_handler=0x7b67fcfc3300, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_RESTART|SA_SIGINFO, sa_restorer=0x7b67fcf6f330}, NULL, 8) = 0
+10    14:44:38.563000 rt_sigprocmask(SIG_UNBLOCK, [RTMIN RT_1], NULL, 8) = 0
+10    14:44:38.563807 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+10    14:44:38.564583 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7b67fcaed990, parent_tid=0x7b67fcaed990, exit_signal=0, stack=0x7b67fc2ed000, stack_size=0x7ffd00, tls=0x7b67fcaed6c0}, 88) = -1 ENOSYS (Function not implemented)
+10    14:44:38.565275 clone(child_stack=0x7b67fcaeccf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[13], tls=0x7b67fcaed6c0, child_tidptr=0x7b67fcaed990) = 13
+10    14:44:38.566094 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+13    14:44:38.567046 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+13    14:44:38.567890 rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], NULL, 8) = 0
+10    14:44:38.569191 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+10    14:44:38.569819 clone(child_stack=0x7b67fc2ebcf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[14], tls=0x7b67fc2ec6c0, child_tidptr=0x7b67fc2ec990) = 14
+10    14:44:38.570612 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+14    14:44:38.571216 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+14    14:44:38.571919 rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], NULL, 8) = 0
+10    14:44:38.573206 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+10    14:44:38.573920 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, 22) = 0
+10    14:44:38.574806 listen(9, 100)    = 0
+10    14:44:38.575490 getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, [128 => 23]) = 0
+12    14:44:38.670922 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+12    14:44:38.672226 connect(9, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, 22) = 0
+14    14:44:38.673086 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+14    14:44:38.673746 getpeername(10,  <unfinished ...>
+12    14:44:38.674051 getsockopt(9, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+14    14:44:38.674382 <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+12    14:44:38.674665 <... getsockopt resumed>[0], [4]) = 0
+14    14:44:38.674940 getsockname(10, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, [128 => 23]) = 0
+14    14:44:38.675510 getpeername(10,  <unfinished ...>
+12    14:44:38.675769 getsockname(9,  <unfinished ...>
+14    14:44:38.676011 <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+12    14:44:38.676288 <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+14    14:44:38.676750 getsockopt(10, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+12    14:44:38.677133 getpeername(9,  <unfinished ...>
+14    14:44:38.677432 <... getsockopt resumed>{pid=9, uid=0, gid=0}, [12]) = 0
+12    14:44:38.678109 <... getpeername resumed>{sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, [128 => 23]) = 0
+12    14:44:38.678468 getsockopt(9, SOL_SOCKET, SO_PEERCRED, {pid=10, uid=0, gid=0}, [12]) = 0
+14    14:44:38.679470 recvfrom(10, 0x7b67f4001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.680253 recvfrom(9, 0x72c9780019b8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.680908 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+12    14:44:38.681678 sendto(9, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+14    14:44:38.682424 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+12    14:44:38.683160 recvfrom(9,  <unfinished ...>
+14    14:44:38.683450 recvfrom(10,  <unfinished ...>
+12    14:44:38.683697 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+14    14:44:38.683958 <... recvfrom resumed>0x7b67f4001322, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.684277 sendto(10, "\3", 1, 0, NULL, 0 <unfinished ...>
+12    14:44:38.684560 recvfrom(9,  <unfinished ...>
+14    14:44:38.684822 <... sendto resumed>) = 1
+12    14:44:38.685079 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+12    14:44:38.685347 recvfrom(9, 0x72c9780019c3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.685903 sendto(9, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+14    14:44:38.686697 recvfrom(10, "\3\1", 2, 0, NULL, NULL) = 2
+14    14:44:38.687530 recvfrom(10, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+14    14:44:38.688509 recvfrom(10, 0x7b67f4003b98, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.689201 sendto(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+12    14:44:38.689790 recvfrom(9,  <unfinished ...>
+14    14:44:38.690090 sendto(10, "\4\31\5READY\vSocket-Type\0\0\0\3REP", 27, 0, NULL, 0 <unfinished ...>
+12    14:44:38.690443 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+14    14:44:38.690699 <... sendto resumed>) = 27
+12    14:44:38.690983 recvfrom(9, "\4\31\5READY\vSocket-Type\0\0\0\3REP", 8192, 0, NULL, NULL) = 27
+12    14:44:38.691809 sendto(9, "\4&\5READY\vSocket-Type\0\0\0\3REQ\10Identity\0\0\0\0\1\0\0\4PING", 48, 0, NULL, 0) = 48
+14    14:44:38.692548 recvfrom(10, "\4&\5READY\vSocket-Type\0\0\0\3REQ\10Identity\0\0\0\0\1\0\0\4PING", 8192, 0, NULL, NULL) = 48
+14    14:44:38.694702 sendto(10, "\1\0\0\4PONG", 8, 0, NULL, 0) = 8
+12    14:44:38.695353 recvfrom(9, "\1\0\0\4PONG", 8192, 0, NULL, NULL) = 8
+9     14:44:38.697076 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+9     14:44:38.697997 clone(child_stack=0x72c97e611cf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[15], tls=0x72c97e6126c0, child_tidptr=0x72c97e612990) = 15
+9     14:44:38.698889 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+15    14:44:38.699590 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+12    14:44:38.701113 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+12    14:44:38.702265 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, 22) = 0
+14    14:44:38.703070 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 11
+12    14:44:38.703709 getsockopt(11, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+14    14:44:38.704043 getpeername(11,  <unfinished ...>
+12    14:44:38.704344 <... getsockopt resumed>[0], [4]) = 0
+14    14:44:38.704622 <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+14    14:44:38.704884 getsockname(11, {sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, [128 => 23]) = 0
+12    14:44:38.705359 getsockname(11,  <unfinished ...>
+14    14:44:38.705656 getpeername(11,  <unfinished ...>
+12    14:44:38.705900 <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+14    14:44:38.706224 <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+12    14:44:38.706492 getpeername(11,  <unfinished ...>
+14    14:44:38.706841 getsockopt(11, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+12    14:44:38.707226 <... getpeername resumed>{sa_family=AF_UNIX, sun_path="/tmp/osi-node-10.ipc"}, [128 => 23]) = 0
+14    14:44:38.707541 <... getsockopt resumed>{pid=9, uid=0, gid=0}, [12]) = 0
+12    14:44:38.707849 getsockopt(11, SOL_SOCKET, SO_PEERCRED, {pid=10, uid=0, gid=0}, [12]) = 0
+14    14:44:38.709044 recvfrom(11, 0x7b67f4011948, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.709683 recvfrom(11, 0x72c978009548, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.710389 recvfrom(10, "", 8192, 0, NULL, NULL) = 0
+12    14:44:38.711256 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+14    14:44:38.712294 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+12    14:44:38.713019 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+14    14:44:38.713677 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+12    14:44:38.714273 recvfrom(11, 0x72c978009552, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.714842 recvfrom(11, 0x7b67f4011952, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.715458 sendto(11, "\3", 1, 0, NULL, 0) = 1
+14    14:44:38.716615 sendto(11, "\3", 1, 0, NULL, 0) = 1
+12    14:44:38.717785 recvfrom(11, "\3", 2, 0, NULL, NULL) = 1
+14    14:44:38.718641 recvfrom(11, "\3", 2, 0, NULL, NULL) = 1
+12    14:44:38.719183 recvfrom(11, 0x72c978009553, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+14    14:44:38.719726 recvfrom(11, 0x7b67f4011953, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.720239 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0 <unfinished ...>
+14    14:44:38.720573 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0 <unfinished ...>
+12    14:44:38.720862 <... sendto resumed>) = 53
+14    14:44:38.721080 <... sendto resumed>) = 53
+12    14:44:38.721388 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+12    14:44:38.722092 recvfrom(11, 0x72c978003ae8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+12    14:44:38.722744 sendto(11, "\4&\5READY\vSocket-Type\0\0\0\3REQ\10Identity\0\0\0\0", 40, 0, NULL, 0) = 40
+14    14:44:38.723573 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+14    14:44:38.724219 recvfrom(11, "\4&\5READY\vSocket-Type\0\0\0\3REQ\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 40
+14    14:44:38.724981 sendto(11, "\4\31\5READY\vSocket-Type\0\0\0\3REP", 27, 0, NULL, 0) = 27
+12    14:44:38.725574 recvfrom(11, "\4\31\5READY\vSocket-Type\0\0\0\3REP", 8192, 0, NULL, NULL) = 27
+12    14:44:38.726327 sendto(11, "\1\0\0\vSUM 3 1 2 3", 15, 0, NULL, 0) = 15
+14    14:44:38.727390 recvfrom(11, "\1\0\0\vSUM 3 1 2 3", 8192, 0, NULL, NULL) = 15
+14    14:44:43.732876 sendto(11, "\1\0\0\0016", 5, 0, NULL, 0) = 5
+12    14:44:43.733804 recvfrom(11, "\1\0\0\0016", 8192, 0, NULL, NULL) = 5
+15    14:44:43.736651 rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+15    14:44:43.739094 exit(0)           = ?
+15    14:44:43.741267 +++ exited with 0 +++
+9     14:44:43.742358 kill(10, SIGTERM) = 0
+9     14:44:43.743742 wait4(10,  <unfinished ...>
+10    14:44:43.744433 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=9, si_uid=0} ---
+13    14:44:43.745305 +++ killed by SIGTERM +++
+14    14:44:43.746038 +++ killed by SIGTERM +++
+10    14:44:43.746947 +++ killed by SIGTERM +++
+9     14:44:43.747920 <... wait4 resumed>NULL, 0, NULL) = 10
+12    14:44:43.748476 recvfrom(11,  <unfinished ...>
+9     14:44:43.749027 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=10, si_uid=0, si_status=SIGTERM, si_utime=0, si_stime=1 /* 0.01 s */} ---
+12    14:44:43.749346 <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+11    14:44:43.752815 rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+11    14:44:43.753743 exit(0)           = ?
+11    14:44:43.754484 +++ exited with 0 +++
+12    14:44:43.754900 rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+12    14:44:43.755679 exit(0)           = ?
+12    14:44:43.756471 +++ exited with 0 +++
+9     14:44:43.757407 exit_group(0)     = ?
+9     14:44:43.758352 +++ exited with 0 +++
