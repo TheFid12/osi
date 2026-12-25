@@ -6,18 +6,22 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_executable(lab2
+add_executable(lab2_parent
     src/main.c
     src/parent.c
     src/parent.h
-    src/child.c
-    src/child.h
 )
 
-target_compile_definitions(lab2 PRIVATE _POSIX_C_SOURCE=200809L)
-target_compile_options(lab2 PRIVATE
-    -Wall
-    -Wextra
-    -Wpedantic
-    -Werror
+add_executable(lab2_child
+    src/child.c
 )
+
+foreach(target lab2_parent lab2_child)
+    target_compile_definitions(${target} PRIVATE _POSIX_C_SOURCE=200809L)
+    target_compile_options(${target} PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Werror
+    )
+endforeach()

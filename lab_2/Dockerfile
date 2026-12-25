@@ -7,8 +7,9 @@ RUN apt-get update \
 WORKDIR /app
 COPY CMakeLists.txt .
 COPY src ./src
+COPY input.txt ./input.txt
 
 RUN cmake -S . -B build \
     && cmake --build build
 
-CMD ["./build/lab2"]
+CMD ["./build/lab2_parent"]
