@@ -1,0 +1,227 @@
+\documentclass[12pt, a4paper]{article}
+\input{../../LaTex_Template/preamble}
+
+\newcommand{\ReportLab}{2}
+\newcommand{\ReportStudent}{Бычков Е.\,В.}
+\newcommand{\ReportGroup}{М8О-204БВ-25}
+\newcommand{\ReportTeacher}{Н.\,А.~Гапонов}
+\newcommand{\ReportDate}{21.10.2026}
+\newcommand{\ReportYear}{2026}
+\newcommand{\ReportCourse}{Операционные системы и архитектура компьютера}
+
+\begin{document}
+\input{../../LaTex_Template/titlepage}
+
+\section{Условие}
+
+\textbf{Цель работы:} изучить создание процессов в Linux, передачу данных между
+родительским и дочерним процессами через неименованный канал, а также обработку
+файлов и системных ошибок в программе на языке C.
+
+\textbf{Задание:} разработать программу, которая запрашивает имя текстового файла,
+создаёт дочерний процесс и передаёт ему файл для обработки. Дочерний процесс должен
+считать сумму целых чисел в каждой строке и передавать результаты родительскому
+процессу через канал. Родительский процесс выводит полученные сообщения.
+
+\section{Метод решения}
+
+Решение разделено на родительский и дочерний процессы. Родитель запрашивает имя файла,
+открывает его для чтения, создаёт неименованный канал и вызывает \texttt{fork()}.
+После создания процесса родитель закрывает неиспользуемые дескрипторы и копирует
+прочитанные из канала данные в стандартный вывод.
+
+Дочерний процесс перенаправляет стандартный ввод на открытый файл, а стандартный вывод
+на канал с помощью \texttt{dup2()}. Он читает файл построчно, проверяет числа и
+вычисляет сумму каждой строки. Результаты, включая идентификатор дочернего процесса,
+записываются в канал. При ошибке чтения, записи или некорректной строке программа
+сообщает об ошибке и возвращает ненулевой код завершения.
+
+\section{Описание программы}
+
+\subsection{Структура файлов}
+
+\begin{table}[H]
+  \caption{Файлы проекта}
+  \begin{tabularx}{\linewidth}{|P{4cm}|L|}
+    \hline
+    \thead{Файл} & \thead{Назначение} \\ \hline
+    \texttt{src/main.c} & Точка входа, передающая управление родительскому процессу. \\ \hline
+    \texttt{src/parent.c} & Ввод имени файла, создание канала и дочернего процесса, получение его вывода. \\ \hline
+    \texttt{src/child.c} & Перенаправление ввода/вывода и подсчёт суммы чисел в строках. \\ \hline
+    \texttt{src/parent.h}, \texttt{src/child.h} & Объявления функций взаимодействия между модулями. \\ \hline
+    \texttt{CMakeLists.txt} & Конфигурация сборки программы средствами CMake. \\ \hline
+    \texttt{input.txt} & Тестовый файл с числами. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Основные типы данных и функции}
+
+\texttt{run\_parent()} реализует родительский процесс: получает имя файла, открывает
+его, создаёт канал и вызывает \texttt{fork()}. Вспомогательная функция
+\texttt{read\_child\_output()} считывает данные из канала и полностью записывает их в
+стандартный вывод; \texttt{write\_all()} повторяет запись при прерывании системного
+вызова и учитывает частичную запись. Функция \texttt{wait\_for\_child()} дожидается
+завершения дочернего процесса и проверяет его статус.
+
+\texttt{run\_child()} настраивает стандартные потоки дочернего процесса, читает файл
+построчно и формирует сообщения с результатами. Функция \texttt{sum\_line()} разбирает
+целые числа типа \texttt{int}, суммирует их в переменной типа \texttt{long long} и
+проверяет ошибки преобразования и переполнение.
+
+\subsection{Используемые системные вызовы}
+
+\begin{table}[H]
+  \caption{Системные вызовы и связанные с ними операции}
+  \begin{tabularx}{\linewidth}{|P{4.2cm}|L|}
+    \hline
+    \thead{Вызов} & \thead{Назначение в программе} \\ \hline
+    \texttt{open()} & Открытие указанного пользователем файла только для чтения; в Linux в трассировке виден как \texttt{openat()}. \\ \hline
+    \texttt{pipe()} & Создание неименованного канала для передачи вывода дочернего процесса родительскому. \\ \hline
+    \texttt{fork()} & Создание дочернего процесса; в трассировке Linux обычно отображается как \texttt{clone()}. \\ \hline
+    \texttt{dup2()} & Перенаправление стандартного ввода на файл и стандартного вывода на канал. \\ \hline
+    \texttt{read()}, \texttt{write()} & Чтение данных из файла/канала и передача результата в стандартный вывод. \\ \hline
+    \texttt{close()} & Закрытие неиспользуемых файловых дескрипторов. \\ \hline
+    \texttt{waitpid()} & Ожидание завершения дочернего процесса; в трассировке Linux отображается как \texttt{wait4()}. \\ \hline
+    \texttt{getpid()} & Получение PID дочернего процесса для включения в сообщения. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Ключевые фрагменты кода}
+
+Родитель создаёт однонаправленный канал до вызова \texttt{fork()}. При успешном
+создании дочерний процесс получает копии файловых дескрипторов и продолжает выполнение
+в ветви \texttt{child == 0}.
+
+\begin{listingblock}{Создание канала и дочернего процесса (parent.c)}
+\begin{code}
+if (pipe(pipe_fds) < 0) {
+    perror("pipe");
+    if (close(file) < 0) {
+        perror("close file");
+    }
+    return EXIT_FAILURE;
+}
+
+child = fork();
+if (child < 0) {
+    perror("fork");
+    /* Закрытие открытых дескрипторов */
+    return EXIT_FAILURE;
+}
+\end{code}
+\end{listingblock}
+
+Дочерний процесс назначает файл источником стандартного ввода, а канал --- стандартным
+выводом. Благодаря этому построчное чтение и передача результатов выполняются через
+стандартные потоки.
+
+\begin{listingblock}{Перенаправление потоков в дочернем процессе (child.c)}
+\begin{code}
+if (dup2(input_file, STDIN_FILENO) < 0) {
+    perror("child: dup2 input");
+    return EXIT_FAILURE;
+}
+if (dup2(pipe_write, STDOUT_FILENO) < 0) {
+    perror("child: dup2 pipe");
+    return EXIT_FAILURE;
+}
+\end{code}
+\end{listingblock}
+
+\section{Результаты}
+
+В качестве тестовых данных использован файл \texttt{input.txt}:
+
+\begin{terminal}
+1 2 3
+10 -4 2
+100 -1 25
+\end{terminal}
+
+Сохранённая трассировка показывает, что программа обработала все три строки и
+дочерний процесс завершился с кодом 0. Результат выполнения:
+
+\begin{terminal}
+File name: input.txt
+[child 10] started
+[child 10] sum = 6
+[child 10] sum = 8
+[child 10] sum = 124
+[child 10] finished
+\end{terminal}
+
+Полученные суммы соответствуют входным данным: $1+2+3=6$,
+$10-4+2=8$ и $100-1+25=124$.
+
+\section{Демонстрация работы strace}
+
+В репозитории сохранён вывод трассировки запуска программы; его полный текст приведён
+в приложении~Б. В трассировке PID родительского процесса равен 9, PID дочернего
+процесса --- 10.
+
+\begin{terminal}
+9  openat(AT_FDCWD, "input.txt", O_RDONLY) = 3
+9  clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD,
+         child_tidptr=0x7c43447bfa10) = 10
+10 dup2(3, 0) = 0
+10 dup2(5, 1) = 1
+10 write(1, "[child 10] sum = 6\n", 19) = 19
+9  wait4(10, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 10
+\end{terminal}
+
+\texttt{openat()} открывает входной файл. Вызов \texttt{clone()} соответствует созданию
+дочернего процесса через \texttt{fork()}. Затем \texttt{dup2()} перенаправляет его
+стандартные потоки, а \texttt{write()} передаёт результат через канал. Вызов
+\texttt{wait4()} подтверждает, что родитель дождался дочернего процесса, завершившегося
+успешно.
+
+\section{Выводы}
+
+В работе реализовано взаимодействие родительского и дочернего процессов с помощью
+неименованного канала. Дочерний процесс читает файл построчно, проверяет целые числа и
+вычисляет отдельную сумму для каждой строки. Тестовые суммы совпали с расчётами вручную,
+а сохранённая трассировка подтверждает создание процесса, перенаправление потоков и
+успешное ожидание его завершения. В ходе работы изучены вызовы POSIX для управления
+процессами, файловыми дескрипторами и каналами.
+
+\appendixsection{А}{Исходный код программы}
+
+\begin{listingblock}{Файл src/main.c}
+\inputcode{../src/main.c}
+\end{listingblock}
+
+\begin{listingblock}{Файл src/parent.c}
+\inputcode{../src/parent.c}
+\end{listingblock}
+
+\begin{listingblock}{Файл src/child.c}
+\inputcode{../src/child.c}
+\end{listingblock}
+
+\begin{listingblock}{Файл src/parent.h}
+\inputcode{../src/parent.h}
+\end{listingblock}
+
+\begin{listingblock}{Файл src/child.h}
+\inputcode{../src/child.h}
+\end{listingblock}
+
+\begin{listingblock}{Файл CMakeLists.txt}
+\inputcode{../CMakeLists.txt}
+\end{listingblock}
+
+\begin{listingblock}{Файл Dockerfile}
+\inputcode{../Dockerfile}
+\end{listingblock}
+
+\begin{listingblock}{Файл input.txt}
+\inputterminal{../input.txt}
+\end{listingblock}
+
+\appendixsection{Б}{Полный вывод strace}
+
+\begin{listingblock}{Сохранённый вывод strace}
+\inputterminal{../trace.txt}
+\end{listingblock}
+
+\end{document}
