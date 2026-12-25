@@ -6,8 +6,12 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_library(implementation1 SHARED src/derivative_forward.c)
-add_library(implementation2 SHARED src/derivative_central.c)
+add_library(implementation1 SHARED
+    src/integral_rectangles.c
+    src/primecount_naive.c)
+add_library(implementation2 SHARED
+    src/integral_trapezoid.c
+    src/primecount_sieve.c)
 
 target_include_directories(implementation1 PUBLIC include)
 target_include_directories(implementation2 PUBLIC include)
