@@ -1,5 +1,3 @@
-#include "child.h"
-
 #include <errno.h>
 #include <limits.h>
 #include <stdio.h>
@@ -47,27 +45,10 @@ static int sum_line(const char *line, long long *sum)
     return EXIT_SUCCESS;
 }
 
-int run_child(int input_file, int pipe_write)
+int main(void)
 {
     char line[1024];
     int result = EXIT_SUCCESS;
-
-    if (dup2(input_file, STDIN_FILENO) < 0) {
-        perror("child: dup2 input");
-        return EXIT_FAILURE;
-    }
-    if (dup2(pipe_write, STDOUT_FILENO) < 0) {
-        perror("child: dup2 pipe");
-        return EXIT_FAILURE;
-    }
-    if (close(input_file) < 0) {
-        perror("child: close input");
-        return EXIT_FAILURE;
-    }
-    if (close(pipe_write) < 0) {
-        perror("child: close pipe");
-        return EXIT_FAILURE;
-    }
 
     if (dprintf(STDOUT_FILENO, "[child %ld] started\n",
                 (long)getpid()) < 0) {

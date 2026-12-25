@@ -1,6 +1,7 @@
 #include "parent.h"
 
-int main(void)
+int main(int argc, char **argv)
 {
-    return run_parent();
+    (void)argc;
+    return run_parent(argv[0]);
 }

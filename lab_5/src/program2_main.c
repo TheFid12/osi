@@ -5,21 +5,28 @@
 #include <stdlib.h>
 #include <string.h>
 
-_Static_assert(sizeof(void *) == sizeof(DerivativeFunction),
+_Static_assert(sizeof(void *) == sizeof(SinIntegralFunction),
+               "POSIX function and object pointers must have equal size");
+_Static_assert(sizeof(void *) == sizeof(PrimeCountFunction),
                "POSIX function and object pointers must have equal size");
 
-static int load_derivative(void *library, DerivativeFunction *derivative)
+static int load_symbol(void *library, const char *name, void *target,
+                       size_t target_size)
 {
     void *symbol;
 
     dlerror();
-    symbol = dlsym(library, "Derivative");
+    symbol = dlsym(library, name);
     const char *error = dlerror();
     if (error != NULL) {
-        fprintf(stderr, "dlsym Derivative: %s\n", error);
+        fprintf(stderr, "dlsym %s: %s\n", name, error);
         return 0;
     }
-    memcpy(derivative, &symbol, sizeof(*derivative));
+    if (target_size != sizeof(symbol)) {
+        fprintf(stderr, "Несовпадение размера указателя для %s\n", name);
+        return 0;
+    }
+    memcpy(target, &symbol, target_size);
     return 1;
 }
 
@@ -49,15 +56,23 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    DerivativeFunction first, second;
-    if (!load_derivative(first_library, &first) ||
-        !load_derivative(second_library, &second)) {
+    SinIntegralFunction first_integral, second_integral;
+    PrimeCountFunction first_prime_count, second_prime_count;
+    if (!load_symbol(first_library, "SinIntegral", &first_integral,
+                     sizeof(first_integral)) ||
+        !load_symbol(first_library, "PrimeCount", &first_prime_count,
+                     sizeof(first_prime_count)) ||
+        !load_symbol(second_library, "SinIntegral", &second_integral,
+                     sizeof(second_integral)) ||
+        !load_symbol(second_library, "PrimeCount", &second_prime_count,
+                     sizeof(second_prime_count))) {
         close_library(second_library);
         close_library(first_library);
         return EXIT_FAILURE;
     }
 
-    int result = run_cli(first, second, 1);
+    int result = run_cli(first_integral, second_integral,
+                         first_prime_count, second_prime_count, 1);
     if (!close_library(second_library)) {
         result = EXIT_FAILURE;
     }

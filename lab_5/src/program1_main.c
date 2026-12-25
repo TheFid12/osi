@@ -5,5 +5,5 @@
 
 int main(void)
 {
-    return run_cli(Derivative, NULL, 0);
+    return run_cli(SinIntegral, NULL, PrimeCount, NULL, 0);
 }

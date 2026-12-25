@@ -1,6 +1,10 @@
+#include "shared_results.h"
+
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <limits.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,13 +18,19 @@ int main(int argc, char **argv)
 {
     char file_name[PATH_MAX];
     char child_path[PATH_MAX];
-    int pipe_fds[2];
-    int input_fd, status;
+    char results_name[] = "/tmp/lab4-results-XXXXXX";
+    char results_fd_text[32];
+    int input_fd = -1;
+    int results_fd = -1;
+    int status = 0;
     int result = EXIT_SUCCESS;
-    pid_t child;
+    pid_t child = -1;
     struct stat input_info;
-    const char *mapped = NULL;
-    size_t input_size;
+    const char *input_map = NULL;
+    SharedResults *results_map = MAP_FAILED;
+    size_t input_size = 0;
+    size_t results_size = 0;
+    size_t capacity = 0;
 
     if (argc != 1) {
         fprintf(stderr, "Использование: %s\n", argv[0]);
@@ -36,7 +46,6 @@ int main(int argc, char **argv)
         fprintf(stderr, "Не удалось прочитать имя файла\n");
         return EXIT_FAILURE;
     }
-
     file_name[strcspn(file_name, "\r\n")] = '\0';
     if (file_name[0] == '\0') {
         fprintf(stderr, "Имя файла не задано\n");
@@ -45,150 +54,128 @@ int main(int argc, char **argv)
 
     input_fd = open(file_name, O_RDONLY);
     if (input_fd < 0) {
-        perror("open");
+        perror("open input");
         return EXIT_FAILURE;
     }
     if (fstat(input_fd, &input_info) < 0) {
-        perror("fstat");
-        if (close(input_fd) < 0) {
-            perror("close input");
-        }
-        return EXIT_FAILURE;
+        perror("fstat input");
+        result = EXIT_FAILURE;
+        goto cleanup;
     }
     if (input_info.st_size < 0 || (uintmax_t)input_info.st_size > SIZE_MAX) {
-        fprintf(stderr, "Размер файла не поддерживается\n");
-        if (close(input_fd) < 0) {
-            perror("close input");
-        }
-        return EXIT_FAILURE;
+        fprintf(stderr, "Размер входного файла не поддерживается\n");
+        result = EXIT_FAILURE;
+        goto cleanup;
     }
     input_size = (size_t)input_info.st_size;
     if (input_size > 0) {
-        mapped = mmap(NULL, input_size, PROT_READ, MAP_SHARED, input_fd, 0);
-        if (mapped == MAP_FAILED) {
-            perror("mmap");
-            if (close(input_fd) < 0) {
-                perror("close input");
-            }
-            return EXIT_FAILURE;
+        input_map = mmap(NULL, input_size, PROT_READ, MAP_SHARED, input_fd, 0);
+        if (input_map == MAP_FAILED) {
+            perror("mmap input");
+            input_map = NULL;
+            result = EXIT_FAILURE;
+            goto cleanup;
         }
     }
 
-    char *slash = strrchr(argv[0], '/');
-    int path_length = slash ? (int)(slash - argv[0]) : 0;
-    int path_size = snprintf(child_path, sizeof(child_path),
-                             "%.*s%s/lab4_child", path_length, argv[0],
-                             slash ? "" : ".");
+    if (input_size == SIZE_MAX ||
+        input_size + 1 > (SIZE_MAX - sizeof(SharedResults)) /
+                             sizeof(int64_t)) {
+        fprintf(stderr, "Слишком большой входной файл\n");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+    capacity = input_size + 1;
+    results_size = sizeof(SharedResults) + capacity * sizeof(int64_t);
+    if ((uintmax_t)results_size > (uintmax_t)INT64_MAX) {
+        fprintf(stderr, "Размер области результатов не поддерживается\n");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+
+    results_fd = mkstemp(results_name);
+    if (results_fd < 0) {
+        perror("mkstemp results");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+    if (unlink(results_name) < 0) {
+        perror("unlink results file");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+    if (ftruncate(results_fd, (off_t)results_size) < 0) {
+        perror("ftruncate results");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+    results_map = mmap(NULL, results_size, PROT_READ | PROT_WRITE,
+                       MAP_SHARED, results_fd, 0);
+    if (results_map == MAP_FAILED) {
+        perror("mmap results");
+        result = EXIT_FAILURE;
+        goto cleanup;
+    }
+    results_map->count = 0;
+    results_map->capacity = capacity;
+
+    const char *slash = strrchr(argv[0], '/');
+    const int path_length = slash ? (int)(slash - argv[0]) : 0;
+    const int path_size = snprintf(child_path, sizeof(child_path),
+                                   "%.*s%slab4_child", path_length, argv[0],
+                                   slash ? "/" : "./");
     if (path_size < 0 || (size_t)path_size >= sizeof(child_path)) {
         fprintf(stderr, "Слишком длинный путь к дочерней программе\n");
-        if (close(input_fd) < 0) {
-            perror("close input");
-        }
-        return EXIT_FAILURE;
+        result = EXIT_FAILURE;
+        goto cleanup;
     }
-
-    if (pipe(pipe_fds) < 0) {
-        perror("pipe");
-        if (close(input_fd) < 0) {
-            perror("close input");
-        }
-        return EXIT_FAILURE;
+    const int fd_size = snprintf(results_fd_text, sizeof(results_fd_text),
+                                 "%d", results_fd);
+    if (fd_size < 0 || (size_t)fd_size >= sizeof(results_fd_text)) {
+        fprintf(stderr, "Не удалось подготовить дескриптор результатов\n");
+        result = EXIT_FAILURE;
+        goto cleanup;
     }
 
     child = fork();
     if (child < 0) {
         perror("fork");
-        if (close(input_fd) < 0) {
-            perror("close input");
-        }
-        if (close(pipe_fds[0]) < 0) {
-            perror("close pipe read");
-        }
-        if (close(pipe_fds[1]) < 0) {
-            perror("close pipe write");
-        }
-        return EXIT_FAILURE;
+        result = EXIT_FAILURE;
+        goto cleanup;
     }
-
     if (child == 0) {
-        if (close(pipe_fds[0]) < 0) {
-            perror("дочерний: close pipe read");
+        if (dup2(input_fd, STDIN_FILENO) < 0) {
+            perror("дочерний: dup2 input");
             _exit(EXIT_FAILURE);
         }
-        if (dup2(input_fd, STDIN_FILENO) < 0 ||
-            dup2(pipe_fds[1], STDOUT_FILENO) < 0) {
-            perror("дочерний: dup2");
-            _exit(EXIT_FAILURE);
-        }
-        if (close(input_fd) < 0) {
+        if (input_fd != STDIN_FILENO && close(input_fd) < 0) {
             perror("дочерний: close input");
             _exit(EXIT_FAILURE);
         }
-        if (close(pipe_fds[1]) < 0) {
-            perror("дочерний: close pipe write");
-            _exit(EXIT_FAILURE);
-        }
-        execl(child_path, "lab4_child", (char *)NULL);
+        execl(child_path, "lab4_child", results_fd_text,
+              (char *)NULL);
         perror("дочерний: execl");
         _exit(127);
     }
 
     if (printf("[родитель pid=%ld] дочерний процесс pid=%ld\n",
-               (long)getpid(), (long)child) < 0) {
-        perror("родитель: вывод pid");
-        result = EXIT_FAILURE;
-    }
-    if (mapped != NULL) {
-        if (printf("[родитель] файл отображен в память: %zu байт\n",
-                   input_size) < 0) {
-            perror("родитель: вывод mmap");
-            result = EXIT_FAILURE;
-        }
-    }
-    if (fflush(stdout) == EOF) {
-        perror("родитель: fflush");
+               (long)getpid(), (long)child) < 0 ||
+        printf("[родитель] входной файл отображён: %zu байт\n",
+               input_size) < 0 ||
+        fflush(stdout) == EOF) {
+        perror("родитель: вывод информации о процессах");
         result = EXIT_FAILURE;
     }
     if (close(input_fd) < 0) {
         perror("close input");
         result = EXIT_FAILURE;
     }
-    if (close(pipe_fds[1]) < 0) {
-        perror("close pipe write");
+    input_fd = -1;
+    if (close(results_fd) < 0) {
+        perror("close results fd");
         result = EXIT_FAILURE;
     }
-
-    char buffer[4096];
-    ssize_t count;
-    for (;;) {
-        count = read(pipe_fds[0], buffer, sizeof(buffer));
-        if (count < 0) {
-            if (errno == EINTR) {
-                continue;
-            }
-            perror("родитель: чтение pipe");
-            result = EXIT_FAILURE;
-            break;
-        }
-        if (count == 0) {
-            break;
-        }
-
-        if (fwrite(buffer, 1, (size_t)count, stdout) != (size_t)count) {
-            perror("родитель: запись в stdout");
-            result = EXIT_FAILURE;
-            break;
-        }
-    }
-    if (fflush(stdout) == EOF) {
-        perror("родитель: fflush");
-        result = EXIT_FAILURE;
-    }
-
-    if (close(pipe_fds[0]) < 0) {
-        perror("close pipe read");
-        result = EXIT_FAILURE;
-    }
+    results_fd = -1;
 
     pid_t waited;
     do {
@@ -200,9 +187,57 @@ int main(int argc, char **argv)
     } else if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_SUCCESS) {
         fprintf(stderr, "Дочерний процесс завершился с ошибкой\n");
         result = EXIT_FAILURE;
+    } else if (results_map->count > results_map->capacity) {
+        fprintf(stderr, "Дочерний процесс вернул некорректный размер данных\n");
+        result = EXIT_FAILURE;
+    } else {
+        if (printf("[дочерний pid=%ld] результаты из общего отображения:\n",
+                   (long)child) < 0) {
+            result = EXIT_FAILURE;
+        }
+        for (uint64_t i = 0; i < results_map->count; ++i) {
+            if (printf("[дочерний pid=%ld] sum = %" PRId64 "\n",
+                       (long)child, results_map->sums[i]) < 0) {
+                result = EXIT_FAILURE;
+                break;
+            }
+        }
+        if (result == EXIT_SUCCESS &&
+            printf("[дочерний pid=%ld] finished\n", (long)child) < 0) {
+            result = EXIT_FAILURE;
+        }
     }
-    if (mapped != NULL && munmap((void *)mapped, input_size) < 0) {
-        perror("munmap");
+
+cleanup:
+    if (child > 0 && result != EXIT_SUCCESS) {
+        pid_t waited;
+        do {
+            waited = waitpid(child, &status, WNOHANG);
+        } while (waited < 0 && errno == EINTR);
+        if (waited == 0) {
+            if (kill(child, SIGTERM) < 0 && errno != ESRCH) {
+                perror("kill child");
+            }
+            do {
+                waited = waitpid(child, &status, 0);
+            } while (waited < 0 && errno == EINTR);
+        }
+    }
+    if (input_map != NULL && munmap((void *)input_map, input_size) < 0) {
+        perror("munmap input");
+        result = EXIT_FAILURE;
+    }
+    if (results_map != MAP_FAILED &&
+        munmap(results_map, results_size) < 0) {
+        perror("munmap results");
+        result = EXIT_FAILURE;
+    }
+    if (input_fd >= 0 && close(input_fd) < 0) {
+        perror("close input");
+        result = EXIT_FAILURE;
+    }
+    if (results_fd >= 0 && close(results_fd) < 0) {
+        perror("close results fd");
         result = EXIT_FAILURE;
     }
     return result;

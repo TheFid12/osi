@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <sstream>
+#include <set>
 #include <string>
 #include <thread>
 #include <zmq.h>
@@ -31,6 +32,7 @@ int run_node(int id) {
         return EXIT_FAILURE;
     }
 
+    std::set<int> children;
     while (true) {
         char buffer[65536];
         const int received = zmq_recv(socket, buffer, sizeof(buffer) - 1, 0);
@@ -45,12 +47,41 @@ int run_node(int id) {
                    : static_cast<int>(sizeof(buffer) - 1)] = '\0';
 
         std::string response;
-        if (std::strcmp(buffer, "PING") == 0) {
+        std::istringstream input(buffer);
+        std::string command;
+        input >> command;
+        if (command == "LINK" || command == "UNLINK") {
+            int child_id = -1;
+            std::string extra;
+            if (!(input >> child_id) || child_id < 0 || (input >> extra)) {
+                response = "Custom error";
+            } else if (command == "LINK") {
+                children.insert(child_id);
+                response = "OK";
+            } else {
+                children.erase(child_id);
+                response = "OK";
+            }
+        } else if (command == "FORWARD") {
+            int child_id = -1;
+            int timeout_ms = 0;
+            std::string forwarded_request;
+            if (!(input >> child_id >> timeout_ms) || timeout_ms <= 0 ||
+                children.find(child_id) == children.end()) {
+                response = "Custom error";
+            } else {
+                std::getline(input, forwarded_request);
+                trim(forwarded_request);
+                if (forwarded_request.empty()) {
+                    response = "Custom error";
+                } else if (!request_node(context, child_id, forwarded_request,
+                                         response, timeout_ms)) {
+                    response = "Node is unavailable";
+                }
+            }
+        } else if (std::strcmp(buffer, "PING") == 0) {
             response = "PONG";
         } else {
-            std::istringstream input(buffer);
-            std::string command;
-            input >> command;
             if (command != "SUM") {
                 response = "Custom error";
             } else {

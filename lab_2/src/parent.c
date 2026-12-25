@@ -1,12 +1,39 @@
 #include "parent.h"
-#include "child.h"
 
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
 #include <unistd.h>
+
+static int make_child_path(const char *program_path, char *child_path,
+                           size_t size)
+{
+    static const char child_name[] = "lab2_child";
+    const char *slash = program_path == NULL
+                            ? NULL
+                            : strrchr(program_path, '/');
+    size_t prefix_length = slash == NULL
+                               ? 2
+                               : (size_t)(slash - program_path) + 1;
+
+    if (prefix_length > size ||
+        sizeof(child_name) > size - prefix_length) {
+        errno = ENAMETOOLONG;
+        return 0;
+    }
+
+    if (slash == NULL) {
+        memcpy(child_path, "./", 2);
+    } else {
+        memcpy(child_path, program_path, prefix_length);
+    }
+    memcpy(child_path + prefix_length, child_name, sizeof(child_name));
+    return 1;
+}
 
 static int ask_for_file(char *name, size_t size)
 {
@@ -113,13 +140,19 @@ static int wait_for_child(pid_t child)
     return EXIT_SUCCESS;
 }
 
-int run_parent(void)
+int run_parent(const char *program_path)
 {
     char file_name[PATH_MAX];
+    char child_path[PATH_MAX];
     int file;
     int pipe_fds[2];
     pid_t child;
     int result = EXIT_SUCCESS;
+
+    if (!make_child_path(program_path, child_path, sizeof(child_path))) {
+        perror("child executable path");
+        return EXIT_FAILURE;
+    }
 
     if (!ask_for_file(file_name, sizeof(file_name))) {
         return EXIT_FAILURE;
@@ -155,14 +188,26 @@ int run_parent(void)
     }
 
     if (child == 0) {
-        int child_result;
-
         if (close(pipe_fds[0]) < 0) {
             perror("child close");
             _exit(EXIT_FAILURE);
         }
-        child_result = run_child(file, pipe_fds[1]);
-        _exit(child_result);
+        if (dup2(file, STDIN_FILENO) < 0 ||
+            dup2(pipe_fds[1], STDOUT_FILENO) < 0) {
+            perror("child: dup2");
+            _exit(EXIT_FAILURE);
+        }
+        if (close(file) < 0) {
+            perror("child: close input");
+            _exit(EXIT_FAILURE);
+        }
+        if (close(pipe_fds[1]) < 0) {
+            perror("child: close pipe");
+            _exit(EXIT_FAILURE);
+        }
+        execl(child_path, "lab2_child", (char *)NULL);
+        perror("child: exec");
+        _exit(127);
     }
 
     if (close(file) < 0) {

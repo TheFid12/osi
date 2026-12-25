@@ -11,6 +11,9 @@
 
 struct Node {
     pid_t pid;
+    int parent_id;
+    int left_child;
+    int right_child;
 };
 
 class Controller {
@@ -29,6 +32,8 @@ private:
 
     void print(const std::string& text);
     bool process_running(Node& node);
+    bool build_route(int id, std::vector<int>& route) const;
+    bool update_child_link(int parent_id, int child_id, bool add);
     int first_free_slot() const;
     void release_slot(int id);
     void handle_create(std::istringstream& input);
