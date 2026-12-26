@@ -1,5 +1,6 @@
 #include "cli.h"
-#include "contracts.h"
+#include "integral_rectangles.c"
+#include "primecount_naive.c"
 
 #include <stdlib.h>
 
